@@ -1173,14 +1173,14 @@ details > .stack {
 .lite-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  /* Rows take the tile's full height: a squeezed row would clip the 16:9 box
+     (top and bottom of the picture) and hide the caption. */
+  grid-auto-rows: max-content;
   gap: var(--s3);
   padding: var(--s4);
   min-height: 0;
   overflow: auto;
   align-content: start;
-}
-.lite-grid.one {
-  align-content: stretch;
 }
 .lite-grid .tile-video {
   cursor: pointer;
@@ -1189,8 +1189,18 @@ details > .stack {
   flex: none;
   aspect-ratio: 16 / 9;
 }
+.lite-grid .tile-caption {
+  gap: var(--s2);
+}
 .lite-grid .tile-caption .name {
   font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+.lite-hint {
+  margin: 0;
+  padding: var(--s2) var(--s3) var(--s3);
+  font-size: 0.9rem;
 }
 .lite-empty {
   text-align: center;
@@ -1201,6 +1211,7 @@ details > .stack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* One camera on a wide screen: the picture fills the space under the bar. */
 @media (min-width: 1000px) {
   .lite-grid.one {
     grid-template-rows: minmax(0, 1fr);
@@ -1208,6 +1219,34 @@ details > .stack {
   .lite-grid.one .tile-video {
     flex: 1;
     aspect-ratio: auto;
+  }
+}
+/* One camera on a phone turned sideways: the picture takes the whole screen,
+   letterboxed (object-fit: contain), with nothing else drawn over it. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .lite:has(.lite-grid.one) .topbar {
+    display: none;
+  }
+  .lite:has(.lite-grid.one) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .lite-grid.one {
+    padding: 0;
+    grid-template-rows: minmax(0, 1fr);
+    background: #000;
+  }
+  .lite-grid.one .tile {
+    border: 0;
+    border-radius: 0;
+    background: #000;
+  }
+  .lite-grid.one .tile-video {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+  .lite-grid.one .tile-caption,
+  .lite-grid.one .lite-hint {
+    display: none;
   }
 }
 
