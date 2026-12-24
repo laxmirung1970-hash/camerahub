@@ -1249,6 +1249,26 @@ details > .stack {
     display: none;
   }
 }
+/* Safari before 15 (old iPads) has no aspect-ratio: hold 16:9 with padding,
+   otherwise the box has no height and the picture never shows. */
+@supports not (aspect-ratio: 1) {
+  .lite-grid .tile-video {
+    height: 0;
+    padding-top: 56.25%;
+  }
+  @media (min-width: 1000px) {
+    .lite-grid.one .tile-video {
+      height: auto;
+      padding-top: 0;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 600px) {
+    .lite-grid.one .tile-video {
+      height: auto;
+      padding-top: 0;
+    }
+  }
+}
 
 /* ---------- TV ---------- */
 body[data-tv] .tile-caption {
